@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: whatsapp-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install && pip install yt-dlp
+    startCommand: node src/index.js
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: BOT_NAME
+        value: MyWhatsAppBot
+      - key: BOT_OWNER
+        sync: false
+      - key: MAX_VIDEO_DURATION_MINUTES
+        value: "10"
+      - key: PUPPETEER_SKIP_CHROMIUM_DOWNLOAD
+        value: "true"
+      - key: PUPPETEER_EXECUTABLE_PATH
+        value: /usr/bin/chromium-browser
